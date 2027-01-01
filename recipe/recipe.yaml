@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.0.2"
+  version: "1.1.0"
 
 package:
   name: pyepr-quantum
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/p/pyepr-quantum/pyepr_quantum-${{ version }}.tar.gz
-  sha256: f203e7feab3355aed1a0364298375e657fc849c88489420515707a30ef29b493
+  sha256: 979a0dfd9a2b1fec2ddd7b8c62ed5d6c62a0b14877eac43389d29dd52374e3a8
 
 build:
   number: 0
@@ -41,7 +41,9 @@ tests:
       imports:
         - pyEPR
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Python Energy-Participation-Ratio (EPR) package for quantum chip design
